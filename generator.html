@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нове жеребкування</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; background: #0b1a36; color: #fff8ec; }
+    h1 { color: #ffd76b; }
+    label { display: block; margin: 14px 0 6px; }
+    input, textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px; border-radius: 8px; border: none; }
+    textarea { height: 160px; font-family: monospace; font-size: 13px; }
+    button { margin-top: 16px; font: inherit; font-weight: 700; padding: 10px 20px; border: none; border-radius: 999px; background: #b3202a; color: #fff; cursor: pointer; }
+    .links { background: #fff8ec; color: #0b1a36; padding: 12px 16px; border-radius: 10px; margin-top: 14px; }
+    .links div { margin: 6px 0; word-break: break-all; }
+    .note { opacity: .75; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>🎅 Нове жеребкування</h1>
+  <p class="note">Ця сторінка створює нове жеребкування. Пари вона не показує, лише особисті посилання. Після цього заміни файл <code>data.js</code> на завантажений і залий його на GitHub. Старі посилання перестануть працювати.</p>
+
+  <label>Учасниці (через кому)</label>
+  <input id="people" value="Юля, Діана, Анна, Вероніка, Даруся">
+
+  <label>Адреса сайту (наприклад, https://імʼя.github.io/назва-репозиторію/)</label>
+  <input id="base" placeholder="https://...">
+
+  <button id="go">Згенерувати</button>
+
+  <div id="out" hidden>
+    <h2>Особисті посилання</h2>
+    <p class="note">Надішли кожній лише її посилання.</p>
+    <div class="links" id="links"></div>
+    <button id="dl">⬇ Завантажити data.js</button>
+  </div>
+
+  <script src="lock.js"></script>
+  <script>
+    const baseInput = document.getElementById('base');
+    baseInput.value = location.href.replace(/generator\.html.*$/, '');
+    let fileText = '';
+
+    document.getElementById('go').onclick = () => {
+      const people = document.getElementById('people').value.split(',').map(s => s.trim()).filter(Boolean);
+      if (people.length < 2 || new Set(people).size !== people.length) {
+        alert('Потрібно щонайменше 2 різні імені'); return;
+      }
+      const { entries, codes } = Lock.generate(people);
+      fileText = '// Жеребкування (зашифроване). Створено ' + new Date().toISOString().slice(0, 10) +
+        '\nwindow.DRAW = ' + JSON.stringify(entries, null, 2) + ';\n';
+      let base = baseInput.value.trim();
+      if (base && !base.endsWith('/')) base += '/';
+      document.getElementById('links').innerHTML = people.map(p =>
+        `<div><b>${p}</b> (код ${codes[p]}): ${base}?k=${codes[p]}</div>`).join('');
+      document.getElementById('out').hidden = false;
+    };
+
+    document.getElementById('dl').onclick = () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([fileText], { type: 'text/javascript' }));
+      a.download = 'data.js';
+      a.click();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Таємний Миколай 🎁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="snow" aria-hidden="true"></div>
+
+  <header>
+    <div class="star">⭐</div>
+    <h1>Таємний Миколай</h1>
+    <p class="subtitle" id="subtitle">Натисни на свою картку і введи свій особистий код, щоб дізнатися, кому ти даруєш подарунок 🎅</p>
+  </header>
+
+  <main id="cards" class="cards"></main>
+
+  <footer>
+    <p class="hint">Жеребкування одне для всіх і не змінюється після оновлення сторінки.<br>Без особистого коду чужу пару не відкрити 🤫</p>
+  </footer>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <p id="modalText"></p>
+      <input id="modalInput" type="text" maxlength="12" placeholder="Твій код" autocomplete="off">
+      <p id="modalError" class="error"></p>
+      <div class="modal-actions">
+        <button id="modalYes" class="btn-yes">Відкрити</button>
+        <button id="modalNo" class="btn-no">Скасувати</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="lock.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
